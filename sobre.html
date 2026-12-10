@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<!-- Google Tag Manager (contêiner antigo, mantido) e Google Analytics 4 (fluxo "Sites GitHub Marcelo Furlan Fisio") -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W4CV6MG7"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2FKGS448V"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-Y2FKGS448V');
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -406,5 +409,15 @@ footer .metaline span+span::before{content:"·";margin-right:var(--sp-2)}
     <p class="pf">Marcelo Pinese Furlan · Fisioterapeuta · CREFITO-3 nº 79115-F</p>
   </div>
 </footer>
+<script>
+/* Cliques em botões e links externos viram o evento "clique_link" no GA4 (mesmo padrão da página de links) */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+  var h=a.getAttribute('href')||'';
+  if(!(a.classList.contains('btn')||/^(https?:|mailto:|tel:)/.test(h))) return;
+  var nome=(a.getAttribute('aria-label')||a.textContent||'').replace(/\s+/g,' ').trim().slice(0,100);
+  if(typeof gtag==='function') gtag('event','clique_link',{link_nome:nome,link_url:a.href,transport_type:'beacon'});
+});
+</script>
 </body>
 </html>
