@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- Google Analytics 4 (fluxo "Sites GitHub Marcelo Furlan Fisio") -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y2FKGS448V"></script>
+<!-- Tag do Google (contêiner GTM-KQ9NXR2F). Uma tag só por página. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KQ9NXR2F"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-Y2FKGS448V');
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -591,13 +590,13 @@ h1 em{font-family:var(--font-display);font-style:italic;font-weight:400;color:va
 })();
 </script>
 <script>
-/* Cliques em botões e links externos viram o evento "clique_link" no GA4 (mesmo padrão da página de links) */
+/* Cliques em botões e links externos viram o evento "clique_link" no dataLayer (mesmo padrão da página de links) */
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
   var h=a.getAttribute('href')||'';
   if(!(a.classList.contains('btn')||/^(https?:|mailto:|tel:)/.test(h))) return;
   var nome=(a.getAttribute('aria-label')||a.textContent||'').replace(/\s+/g,' ').trim().slice(0,100);
-  if(typeof gtag==='function') gtag('event','clique_link',{link_nome:nome,link_url:a.href,transport_type:'beacon'});
+  window.dataLayer=window.dataLayer||[]; dataLayer.push({event:'clique_link',link_nome:nome,link_url:a.href});
 });
 </script>
 </body>
