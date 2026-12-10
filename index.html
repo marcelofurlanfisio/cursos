@@ -515,7 +515,7 @@ h1 em{font-family:var(--font-display);font-style:italic;font-weight:400;color:va
     .then(respostas => {
       const vistos = new Set(), lista = [];
       respostas.forEach(j => ((j && j.ok && Array.isArray(j.depoimentos)) ? j.depoimentos : []).forEach(d => {
-        const chave = JSON.stringify([d.nome, d.texto]);
+        const chave = JSON.stringify([d.nome, d.comentario]);
         if (!vistos.has(chave)) { vistos.add(chave); lista.push(d); }
       }));
       if (!lista.length) return;            // sem depoimento aprovado, a seção nem aparece
